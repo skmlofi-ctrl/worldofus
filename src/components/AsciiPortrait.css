@@ -1,0 +1,28 @@
+
+.ascii-portrait {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 550px;
+  overflow: hidden;
+  background: #050307;
+}
+
+.particle-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+@media (max-width: 600px) {
+  .ascii-portrait {
+    min-height: 650px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ascii-portrait {
+    scroll-behavior: auto;
+  }
+}

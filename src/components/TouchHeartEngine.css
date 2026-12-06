@@ -1,0 +1,49 @@
+
+.touch-heart-engine {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.touch-heart {
+  position: absolute;
+  color: #ff4d88;
+  line-height: 1;
+  text-shadow:
+    0 0 8px #ff2d75,
+    0 0 18px #ff2d75,
+    0 0 30px #a34cff;
+  animation: touchHeartRise 1.4s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes touchHeartRise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -20%) scale(0.3) rotate(-15deg);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15) rotate(10deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(-50% + var(--heart-drift)),
+        -125px
+      )
+      scale(0.65)
+      rotate(35deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .touch-heart {
+    animation-duration: 0.5s;
+  }
+}

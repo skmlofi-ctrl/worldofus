@@ -9,7 +9,7 @@ export default function AsciiPortrait() {
     const ctx = canvas.getContext("2d");
     const image = new Image();
 
-    image.src = "/photos/aasvi-bw.jpeg";
+    image.src = `${import.meta.env.BASE_URL}photos/aasvi-bw.jpeg`;
 
     let particles = [];
     let animationId;

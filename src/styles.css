@@ -2197,3 +2197,15 @@ html {
     margin-top: 22px;
   }
 }
+@media (max-width: 600px) {
+  .hero,
+  .hero-section,
+  .opening-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 100svh;
+  }
+}

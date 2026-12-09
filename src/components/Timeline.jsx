@@ -33,8 +33,14 @@ export default function Timeline() {
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
       >
-        <span className="section-eyebrow">EVERY MOMENT MATTERS</span>
-        <h2>Our little <span>story</span></h2>
+        <span className="section-eyebrow">
+          EVERY MOMENT MATTERS
+        </span>
+
+        <h2>
+          Our little <span>story</span>
+        </h2>
+
         <p>
           Every little moment brought us here.
           And this is only the beginning.
@@ -50,10 +56,10 @@ export default function Timeline() {
             <motion.div
               className={`timeline-item ${isOpen ? "active" : ""}`}
               key={`${item.date}-${index}`}
-              initial={{ opacity: 0, y: 35 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, delay: 0.08 }}
+              transition={{ duration: 0.65, delay: 0.05 }}
             >
               <div className="timeline-marker">
                 <Icon size={18} />
@@ -66,12 +72,21 @@ export default function Timeline() {
                 }
                 aria-expanded={isOpen}
               >
-                <span className="timeline-date">{item.date}</span>
-                <span className="timeline-title">{item.title}</span>
-                <span className="timeline-subtitle">{item.subtitle}</span>
+                <span className="timeline-date">
+                  {item.date}
+                </span>
+
+                <span className="timeline-title">
+                  {item.title}
+                </span>
+
+                <span className="timeline-subtitle">
+                  {item.subtitle}
+                </span>
 
                 <span className="timeline-expand">
                   {isOpen ? "Close memory" : "Open memory"}
+
                   <ChevronDown
                     size={15}
                     className={isOpen ? "rotated" : ""}
@@ -88,8 +103,13 @@ export default function Timeline() {
                       transition={{ duration: 0.35 }}
                     >
                       <span className="message-line" />
+
                       <p>{item.message}</p>
-                      <Heart size={15} fill="currentColor" />
+
+                      <Heart
+                        size={15}
+                        fill="currentColor"
+                      />
                     </motion.div>
                   )}
                 </AnimatePresence>
